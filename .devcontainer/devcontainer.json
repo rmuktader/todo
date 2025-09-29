@@ -1,0 +1,49 @@
+{
+    "name": "Todo FastAPI with PostgreSQL",
+    "dockerComposeFile": "../docker-compose.yaml",
+    "service": "api",
+    "workspaceFolder": "/app",
+    "forwardPorts": [8000, 5432],
+    "portsAttributes": {
+        "8000": {
+            "label": "FastAPI",
+            "onAutoForward": "notify"
+        },
+        "5432": {
+            "label": "PostgreSQL"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "charliermarsh.ruff"  // ← ADD RUFF EXTENSION
+            ],
+            "settings": {
+                // Enable formatting on save
+                "editor.formatOnSave": true,
+                "editor.codeActionsOnSave": {
+                    "source.fixAll": "explicit",
+                    "source.organizeImports": "explicit"
+                },
+                
+                // Set Ruff as the default formatter for Python
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.formatOnSave": true
+                },
+                
+                // Ruff configuration
+                "ruff.fixAll": true,
+                "ruff.organizeImports": true,
+                "ruff.format.args": [
+                    "--line-length=119"
+                ],
+                "ruff.lint.args": [
+                    "--line-length=119"
+                ]
+            }
+        }
+    }
+}

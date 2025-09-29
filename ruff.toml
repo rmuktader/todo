@@ -1,0 +1,29 @@
+# todo/ruff.toml
+line-length = 119
+
+# Enable formatting (replaces Black)
+[format]
+quote-style = "double"  # "double" enables string normalization
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+# Enable import sorting (replaces isort) 
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+
+# Import sorting configuration
+[lint.isort]
+known-first-party = ["src"]
+
+# Ignore specific rules if needed
+ignore = [
+    "E501",  # line too long - handled by formatter
+]
